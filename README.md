@@ -1,192 +1,180 @@
 # Self-Evolving Harness
 
-**How much better can an agent get if the model stays frozen and only its harness evolves?**
+An AI agent is a model plus a harness: the prompt, instructions and tools around it. This project
+keeps the model fixed and improves only the harness, one round at a time, by learning from the
+agent's own mistakes.
 
-The harness is everything around the model: its prompt, its playbook and its tools. In each round
-the agent attempts a set of tasks, a coding agent reads the transcripts, and the lessons become the
-next version of the harness.
-
-The test task is physical and unforgiving: spray-painting steel structures in a droplet-level
-simulator, seeing only through a camera on the gun.
+The agent's job is to spray-paint steel structures in a physics simulator, seeing only through a
+camera on the spray gun.
 
 ![The same model on the same part, before and after](docs/assets/before_after.gif)
 
-*Same model, same part, same 100-turn budget. Left: a plain prompt, which crashes on turn 3. Right:
-after six rounds of changes to the prompt and tools. This is the part that improved most; the
-[full results](#what-evolution-bought) are more mixed.*
+*The same model on the same part. **Left:** with a plain prompt, it crashes on turn 3. **Right:**
+after six rounds of harness changes, it uses all 100 turns and paints about half of the part. This
+part improved the most; [results on the others](#results) were more mixed.*
 
-## How the harness evolved
+**In short:** crashes fell from 15 of 18 runs to none. Painting improved on the parts used for
+learning, but not clearly on new ones.
+
+## How it works
 
 ```mermaid
 flowchart LR
-    A[Harness version N<br/>prompt, playbook, tools] --> B[Agent attempts<br/>every part]
-    B --> C[Score and<br/>transcripts]
-    C --> D[Coding agent studies<br/>the training transcripts]
-    D --> E[Harness version N+1]
+    A[Harness] --> B[Agent paints<br/>every part]
+    B --> C[Scores and<br/>transcripts]
+    C --> D[Coding agent finds<br/>what went wrong]
+    D --> E[Improved harness]
     E --> A
 ```
 
-The model is the same throughout (`gpt-6.1-terra`). After each round, the transcripts from five
-training parts informed the next version. Four other parts were held out.
+1. The agent tries to paint nine steel parts.
+2. A coding agent reads the transcripts from five of them, the training parts.
+3. What it learns goes into the next version of the harness.
+4. The other four parts are held out, to test whether the changes work on unfamiliar shapes.
 
-| Five training parts | Four held-out parts |
+| Training parts | Held-out parts |
 |---|---|
 | ![Training parts](docs/assets/parts_train.png) | ![Held-out parts](docs/assets/parts_test.png) |
 
-| Epoch | What evolved | Runs ending in a collision |
+The revision step is not automated in this repo. It was done in a separate coding-agent session,
+with a person in the loop.
+
+## How the harness changed
+
+| Round | What was added | Runs that crashed |
 |---|---|---|
-| 0 | Plain prompt: rules, controls, scoring | 15 of 18 |
-| 1 | "Never move more than 1 m blind" | 8 of 9 |
-| 2 | "Look before you move" | 4 of 9 |
-| 3 | A step-by-step playbook | 1 of 9 |
-| 4 | Advice on spending fewer turns looking around | 4 of 9 |
-| 5 | Tools: `PROBE`, `APPROACH`, `STRIPE` | 6 of 9 |
-| 6 | One more tool, `MOVE`, which stops before obstacles | **0 of 18** |
+| 0 | Plain prompt: the rules, controls and scoring | 15 of 18 |
+| 1 | A rule: never move more than 1 m without looking | 8 of 9 |
+| 2 | A rule: look in the direction of travel before moving | 4 of 9 |
+| 3 | A step-by-step painting procedure | 1 of 9 |
+| 4 | Advice to spend fewer turns looking around | 4 of 9 |
+| 5 | Tools for measuring, approaching and painting a stripe | 6 of 9 |
+| 6 | A travel tool that stops before obstacles | **0 of 18** |
 
-The harness moved from **rules** (1-2) to a **procedure** (3-4) to **tools** (5-6). The last step
-moved work out of the prompt and into code. Every version is in [`prompts/`](prompts), so you can
-diff one against the next.
+Written rules helped, but they were fragile: when round 4 asked for more speed, crashes came back.
+What finally worked was moving the safety check out of the prompt and into a tool.
 
-## What evolution bought
+Every version is in [`prompts/`](prompts). The model was `gpt-6.1-terra` throughout.
 
-![Collisions by epoch and score per part](docs/assets/results.png)
+## Results
 
-### What held up
+![Crashes by round, and score per part](docs/assets/results.png)
 
-- **Collisions went from 15 of 18 runs to 0 of 18.** Written rules helped but were fragile: asking
-  for efficiency in epoch 4 brought crashes back. Putting the check inside the tool is what removed
-  them.
-- **The mean score on training parts rose from 0.062 to 0.098.** Most of that comes from one part,
-  `interior_cross`. Without it the gain is 13%.
+**What improved**
 
-### What did not
+- **Crashes disappeared**, on both the training and the held-out parts.
+- **Training scores rose** from 0.062 to 0.098. Most of the gain comes from one part,
+  `interior_cross`; without it, the gain is 13%.
 
-- **Held-out parts: no clear improvement.** The mean went from 0.086 to 0.099, but the two seeds
-  differ by more than that, and one of the four parts got worse.
-- **Scores are low in absolute terms.** A perfect coat would score close to 1. The agent now
-  survives, but it still leaves most of the steel bare on most parts.
+**What did not**
 
-### A bug I found afterwards
+- **Held-out scores did not clearly improve.** They went from 0.086 to 0.099, which is less than the
+  variation between repeated runs.
+- **Scores are still low.** A perfect coat would score close to 1. The agent now survives, but it
+  leaves most of the steel bare on most parts.
 
-While cleaning up this code I found that the tools' replies never reached the model. `STRIPE`
-worked out how far it had gone and why it stopped, and logged it, but the text sent to the model left
-it out, even though the prompt promised it. So epochs 5 and 6 were run without that feedback.
+**Keep in mind**
 
-It is fixed here, with a [regression test](tests/test_llm_agent.py). I have not re-run the experiment,
-so the numbers above are from **before** the fix.
+- **The last two rounds ran with a bug.** The tools reported back, for example how far a stripe went
+  and why it stopped, but those reports never reached the model. The bug is now fixed and
+  [tested](tests/test_llm_agent.py), but the experiment has not been repeated, so all results are
+  from before the fix.
+- Rounds 0 and 6 were run twice on each part, and the other rounds once.
+- The round 6 prompt mentions a crash count that includes held-out runs, so a little test information
+  leaked into it.
 
-### Other caveats
+## Why the task is hard
 
-- The loop is not fully automatic. This repo runs and scores each version, but the revision step
-  happened in a separate coding-agent session, with a person in the loop.
-- Epochs 0 and 6 have two seeds per part; the others have one.
-- The epoch 6 prompt quotes a collision count that includes held-out runs, a small leak from the test
-  set.
-- Thinking time counts towards the score, so API latency has a small effect on it.
+- **Thickness is invisible.** Thin and thick paint look the same, so the agent has to remember where
+  it has sprayed.
+- **The camera points forward, but the gun moves sideways.** The agent often cannot see what it is
+  about to hit.
+- **One crash ends the run.**
+- **Too much paint is as bad as too little.**
 
-## The test task
+## The simulator
 
-Spray painting is a good stress test for a harness, because a model cannot get by on a good first
-guess:
+![Droplet simulation, with the gun camera on the right](docs/assets/droplets.gif)
 
-- **The agent cannot see what it is scored on.** Paint looks the same at 80 µm and at 300 µm, so it
-  has to remember where it has sprayed.
-- **It is blind sideways.** The camera and range finder point along the spray axis, but most strokes
-  move across it.
-- **Crashing is final.** Coming within 10 cm of the steel ends the run.
-- **More paint is not better.** Bare steel and a double coat both count as a full miss.
+The simulator follows individual paint droplets. Each one slows down in the air, drifts, falls, and
+then sticks, bounces or blows away. Paint that sticks builds up into a coat with a measurable
+thickness. It runs on an ordinary laptop, with no GPU.
 
-### The simulator
-
-![Droplet simulation with the gun camera on the right](docs/assets/droplets.gif)
-
-Each time slice emits hundreds of droplet parcels with random directions and sizes. They slow down
-through drag, drift with the air jet, fall under gravity, and then stick, bounce or blow away as
-mist, depending on their inertia. Paint that sticks builds up as film thickness on the mesh.
-
-It is all NumPy, with Embree ray casting through Open3D. No GPU is needed.
-
-### Scoring
+Each run gets one score:
 
 ```
 score = quality × time^0.25 × cost^0.25
 ```
 
-**Quality** is the area-weighted match to a 150 µm film. **Time** covers robot motion and the agent's
-thinking. **Cost** covers wasted paint and battery energy. Because quality multiplies everything, a
-fast and cheap agent that paints nothing gets nothing.
+- **Quality:** how close the coat is to the 150 µm target, over the whole surface.
+- **Time:** robot movement plus the agent's thinking time.
+- **Cost:** wasted paint and battery use.
 
-### A reference that knows the geometry
+Quality matters most: a run that paints nothing scores zero, however fast it was.
 
-![The scripted planner coating two crossing beams](docs/assets/planner_cross.gif)
+## Scripted planner
 
-The planner gets the exact geometry, which the agent never does. It lays strokes over every face and
-routes between them with a visibility graph.
+![The scripted planner painting two crossing beams](docs/assets/planner_cross.gif)
 
-| Part | Random | Planner |
-|---|---|---|
-| `beam` | 0.000 | 0.257 |
-| `column` | 0.000 | 0.301 |
-| `joint` | 0.000 | 0.256 |
-| `cross` | 0.002 | 0.231 |
+For reference, the repo includes a planner that knows the exact shape of the part, which the agent
+never does. It scores 0.23 to 0.30 on four simple built-in parts, where random movement scores almost
+zero. These are not the parts used in the experiment, so the scores cannot be compared with the
+agent's.
 
-*Mean of three seeds. Doing nothing scores exactly 0. The planner is simple, not optimal: it covers
-about 60% of the steel and misses the insides of the flanges. These parts differ from the ones in the
-LLM experiment, so the two sets of scores cannot be compared.*
-
-## Quick start
+## Try it
 
 ```bash
 pip install -e ".[dev]"
-harness planner                # scripted reference on four procedural parts
-python scripts/record_demo.py  # makes the planner GIF
-pytest
+harness planner                # run the scripted planner
+python scripts/record_demo.py  # record the planner GIF
+pytest                         # run the tests
 ```
 
-To run a harness version with a model (needs `OPENAI_API_KEY`, and costs money):
+On a Linux machine without a display, Open3D also needs `apt-get install libegl1 libgl1 libgomp1`.
+
+To run the agent, set `OPENAI_API_KEY`. This uses paid API calls.
 
 ```bash
 pip install -e ".[llm]"
 harness llm --model gpt-6.1-terra --prompt prompts/epoch_6.md --scenes scenes/test/*.npz
 ```
 
-Or bring your own agent:
+To connect a different agent:
 
 ```python
 from self_evolving_harness import SprayEnv
 
 env = SprayEnv("joint")
-obs = env.reset(seed=0)      # obs["image"], obs["distance_m"], obs["pose"], ...
+obs = env.reset(seed=0)      # camera image, distance to the surface, gun position
 obs, done, info = env.step({"cmd": "APPROACH", "dist": 0.45})
 obs, done, info = env.step({"cmd": "STRIPE", "dir": "R", "max_m": 2})
 print(obs["feedback"])       # how far the stripe went, and why it stopped
 ```
 
-## Code
+## What is in the repo
 
-| Path | What it does |
+| Path | Contents |
 |---|---|
-| [`prompts/`](prompts) | Every version of the harness prompt, epoch 0 to 6 |
-| [`simulator.py`](src/self_evolving_harness/simulator.py) | Droplet physics and film build-up |
-| [`env.py`](src/self_evolving_harness/env.py) | Actions, tools, collisions, observations |
-| [`llm_agent.py`](src/self_evolving_harness/llm_agent.py) | The model loop, with a cache-friendly rolling memory |
-| [`baselines.py`](src/self_evolving_harness/baselines.py) | Null, random and planner agents |
-| [`scoring.py`](src/self_evolving_harness/scoring.py) | The score, as pure functions |
-| [`scenes.py`](src/self_evolving_harness/scenes.py) | Procedural steel parts |
-| [`scenes/`](scenes) | The nine meshes used in the LLM experiment |
-| [`results/`](results) | Per-run scores behind the tables and charts |
+| [`prompts/`](prompts) | Every version of the harness prompt |
+| [`results/`](results) | The score of every run |
+| [`scenes/`](scenes) | The nine steel parts, split into training and held-out |
+| [`env.py`](src/self_evolving_harness/env.py) | The task: actions, tools and crashes |
+| [`llm_agent.py`](src/self_evolving_harness/llm_agent.py) | The loop that runs the model |
+| [`simulator.py`](src/self_evolving_harness/simulator.py) | The paint physics |
+| [`scoring.py`](src/self_evolving_harness/scoring.py) | The scoring formula |
+| [`baselines.py`](src/self_evolving_harness/baselines.py) | The scripted planner and random agent |
 
-## Reproducibility
+The code was cleaned up after the experiment. All 36 recorded runs from rounds 0 and 6 give the same
+result in the new version ([`check_replay.py`](scripts/check_replay.py)). The first two GIFs were
+rendered in Blender, and that rendering code is not included.
 
-- This package is a rewrite of the original experiment code. All 36 recorded runs from epochs 0 and 6
-  replay in it with the same ending and the same film, to within 0.001 µm
-  ([`check_replay.py`](scripts/check_replay.py)).
-- The nine parts from the LLM experiment are in [`scenes/`](scenes), split into `train` and `test`.
-  They were cut from third-party 3D models. You can also use your own `.npz` mesh.
-- The first two GIFs were rendered in Blender from the original runs. That renderer is not included.
+## Next steps
 
-## What I would do next
+1. Repeat round 6 with the bug fixed, and with more runs per part.
+2. Give the agent a map of what it has already painted.
+3. Run the agent and the planner on the same parts.
 
-1. Evolve epoch 7 with the tool feedback fixed, with at least five seeds per part.
-2. Give the agent a map of what it has already sprayed, since remembering that is its main job.
-3. Run the agent and the planner on the same parts, to measure what knowing the geometry is worth.
+## License
+
+The code is released under the [MIT License](LICENSE). The meshes in `scenes/` were cut from
+third-party 3D models and are not covered by it.

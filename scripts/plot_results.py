@@ -49,8 +49,8 @@ for e, offset in ((0, (-6, 24)), (6, (9, -4))):
     left.annotate(f"{sum(crashes[e])} of {len(crashes[e])}", (e, rate[e]), xytext=offset,
                   textcoords="offset points", fontweight="bold")
 left.set(xlim=(-0.3, 7.5), ylim=(-4, 100), xticks=epochs,
-         xlabel="harness version (epoch)", ylabel="% of runs")
-left.set_title("Collisions as the harness evolved", loc="left", fontweight="bold")
+         xlabel="round", ylabel="% of runs")
+left.set_title("Runs that crashed, by round", loc="left", fontweight="bold")
 
 for i, (split, part) in enumerate(parts):
     y = -i - (0.7 if split == "test" else 0)
@@ -60,12 +60,13 @@ for i, (split, part) in enumerate(parts):
         right.scatter(v, [y] * len(v), s=16, color=c, alpha=0.55, zorder=2)
         right.scatter([mean(v)], [y], s=75, color=c, zorder=3)
 right.set_yticks([-i - (0.7 if s == "test" else 0) for i, (s, _) in enumerate(parts)],
-                 [f"{p.replace('_', ' ')}  ({s})" for s, p in parts])
+                 [f"{p.replace('_', ' ')}  ({'training' if s == 'train' else 'held-out'})"
+                  for s, p in parts])
 right.tick_params(axis="y", length=0)
-right.set(xlim=(0, 0.28), xlabel="score (large dot = mean of 2 seeds, small dots = each seed)")
+right.set(xlim=(0, 0.28), xlabel="score (large dot = average, small dots = each run)")
 right.set_title("Score per part, first vs last harness", loc="left", fontweight="bold")
-right.scatter([], [], s=75, color=BEFORE, label="epoch 0: plain prompt")
-right.scatter([], [], s=75, color=AFTER, label="epoch 6: playbook + tools")
+right.scatter([], [], s=75, color=BEFORE, label="round 0: plain prompt")
+right.scatter([], [], s=75, color=AFTER, label="round 6: procedure + tools")
 right.legend(frameon=False, loc="upper right", fontsize=10)
 fig.tight_layout(w_pad=3)
 fig.savefig(ROOT / "docs/assets/results.png", dpi=150)
