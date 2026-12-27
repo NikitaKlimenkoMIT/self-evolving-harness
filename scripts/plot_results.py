@@ -1,4 +1,4 @@
-"""Summarise results/epochs.json and draw docs/assets/results.png."""
+"""Summarise results/epochs.json and draw the two charts used in the README."""
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -70,3 +70,36 @@ right.scatter([], [], s=75, color=AFTER, label="round 6: procedure + tools")
 right.legend(frameon=False, loc="upper right", fontsize=10)
 fig.tight_layout(w_pad=3)
 fig.savefig(ROOT / "docs/assets/results.png", dpi=150)
+
+# Baseline vs harness, averaged over parts. Dots are the two repeats of the whole set.
+fig, axes = plt.subplots(1, 3, figsize=(11, 4.2))
+for ax, split, title in ((axes[0], "train", "Score: 5 training parts"),
+                         (axes[1], "test", "Score: 4 held-out parts")):
+    repeats = [[mean([r["composite"] for r in rows
+                      if (r["split"], r["epoch"], r["seed"]) == (split, e, seed)])
+                for seed in (0, 1)] for e in (0, 6)]
+    heights = [mean(v) for v in repeats]
+    ax.bar([0, 1], heights, width=0.6, color=[BEFORE, AFTER])
+    for x, (h, v) in enumerate(zip(heights, repeats, strict=True)):
+        ax.scatter([x - 0.08, x + 0.08], v, s=26, color=INK, zorder=3)
+        ax.text(x, h / 2, f"{h:.3f}", ha="center", va="center", color="white", fontsize=16,
+                fontweight="bold")
+    ax.text(0.5, 0.118, f"{heights[1] / heights[0] - 1:+.0%}", ha="center", color=AFTER,
+            fontsize=17, fontweight="bold")
+    ax.set(ylim=(0, 0.13), yticks=[0, 0.05, 0.1])
+    ax.set_title(title, loc="left", fontweight="bold")
+ax = axes[2]
+heights = [100 * mean(crashes[e]) for e in (0, 6)]
+ax.bar([0, 1], heights, width=0.6, color=[BEFORE, AFTER])
+for x, h in enumerate(heights):
+    ax.text(x, h + 3, f"{h:.0f}%", ha="center", fontsize=16, fontweight="bold")
+ax.set(ylim=(0, 108), yticks=[0, 50, 100])
+ax.set_title("Runs that crashed", loc="left", fontweight="bold")
+for ax in axes:
+    ax.set_xticks([0, 1], ["baseline", "with harness"], fontsize=12, color=INK)
+    ax.tick_params(length=0)
+    ax.spines["left"].set_visible(False)
+    ax.grid(axis="y", color="#e4e3df")
+    ax.set_axisbelow(True)
+fig.tight_layout(w_pad=3)
+fig.savefig(ROOT / "docs/assets/baseline_vs_harness.png", dpi=150)

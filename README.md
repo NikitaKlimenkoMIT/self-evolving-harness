@@ -58,7 +58,10 @@ Every version is in [`prompts/`](prompts). The model was `gpt-6.1-terra` through
 
 ## Results
 
-![Crashes by round, and score per part](docs/assets/results.png)
+![Baseline compared with the evolved harness](docs/assets/baseline_vs_harness.png)
+
+*Baseline is the plain prompt (round 0); "with harness" is round 6. Bars are averages, and dots are
+the two repeats.*
 
 **What improved**
 
@@ -72,6 +75,10 @@ Every version is in [`prompts/`](prompts). The model was `gpt-6.1-terra` through
   variation between repeated runs.
 - **Scores are still low.** A perfect coat would score close to 1. The agent now survives, but it
   leaves most of the steel bare on most parts.
+
+**Round by round, and part by part**
+
+![Crashes by round, and score per part](docs/assets/results.png)
 
 **Keep in mind**
 
