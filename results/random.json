@@ -1,0 +1,242 @@
+[
+ {
+  "agent": "random",
+  "scene": "beam",
+  "seed": 0,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 0.6746,
+   "s_cost": 0.4874,
+   "painted": 0.0065,
+   "on_target": 0.0,
+   "too_thin": 0.0065,
+   "too_thick": 0.0,
+   "area_m2": 5.42,
+   "robot_s": 40.0,
+   "waste_ml": 1022.6,
+   "terminated": "out_of_turns",
+   "turns": 100
+  }
+ },
+ {
+  "agent": "random",
+  "scene": "beam",
+  "seed": 1,
+  "score": {
+   "total": 0.0008,
+   "quality": 0.0011,
+   "s_time": 0.6845,
+   "s_cost": 0.5483,
+   "painted": 0.0898,
+   "on_target": 0.0003,
+   "too_thin": 0.0895,
+   "too_thick": 0.0,
+   "area_m2": 5.42,
+   "robot_s": 38.3,
+   "waste_ml": 767.3,
+   "terminated": "out_of_turns",
+   "turns": 100
+  }
+ },
+ {
+  "agent": "random",
+  "scene": "beam",
+  "seed": 2,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 0.6885,
+   "s_cost": 0.5438,
+   "painted": 0.0037,
+   "on_target": 0.0,
+   "too_thin": 0.0037,
+   "too_thick": 0.0,
+   "area_m2": 5.42,
+   "robot_s": 37.6,
+   "waste_ml": 780.7,
+   "terminated": "out_of_turns",
+   "turns": 100
+  }
+ },
+ {
+  "agent": "random",
+  "scene": "column",
+  "seed": 0,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 0.6339,
+   "s_cost": 0.4432,
+   "painted": 0.0356,
+   "on_target": 0.0,
+   "too_thin": 0.0356,
+   "too_thick": 0.0,
+   "area_m2": 4.53,
+   "robot_s": 40.0,
+   "waste_ml": 1019.3,
+   "terminated": "out_of_turns",
+   "turns": 100
+  }
+ },
+ {
+  "agent": "random",
+  "scene": "column",
+  "seed": 1,
+  "score": {
+   "total": 0.001,
+   "quality": 0.0013,
+   "s_time": 0.6444,
+   "s_cost": 0.5044,
+   "painted": 0.1259,
+   "on_target": 0.0003,
+   "too_thin": 0.1256,
+   "too_thick": 0.0,
+   "area_m2": 4.53,
+   "robot_s": 38.3,
+   "waste_ml": 762.6,
+   "terminated": "out_of_turns",
+   "turns": 100
+  }
+ },
+ {
+  "agent": "random",
+  "scene": "column",
+  "seed": 2,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 0.6486,
+   "s_cost": 0.4992,
+   "painted": 0.0188,
+   "on_target": 0.0,
+   "too_thin": 0.0188,
+   "too_thick": 0.0,
+   "area_m2": 4.53,
+   "robot_s": 37.6,
+   "waste_ml": 779.2,
+   "terminated": "out_of_turns",
+   "turns": 100
+  }
+ },
+ {
+  "agent": "random",
+  "scene": "joint",
+  "seed": 0,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 0.7834,
+   "s_cost": 0.624,
+   "painted": 0.0041,
+   "on_target": 0.0,
+   "too_thin": 0.0041,
+   "too_thick": 0.0,
+   "area_m2": 9.46,
+   "robot_s": 40.0,
+   "waste_ml": 1022.6,
+   "terminated": "out_of_turns",
+   "turns": 100
+  }
+ },
+ {
+  "agent": "random",
+  "scene": "joint",
+  "seed": 1,
+  "score": {
+   "total": 0.0007,
+   "quality": 0.0008,
+   "s_time": 0.7911,
+   "s_cost": 0.681,
+   "painted": 0.0781,
+   "on_target": 0.0001,
+   "too_thin": 0.078,
+   "too_thick": 0.0,
+   "area_m2": 9.46,
+   "robot_s": 38.3,
+   "waste_ml": 756.9,
+   "terminated": "out_of_turns",
+   "turns": 100
+  }
+ },
+ {
+  "agent": "random",
+  "scene": "joint",
+  "seed": 2,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 0.7941,
+   "s_cost": 0.6755,
+   "painted": 0.0023,
+   "on_target": 0.0,
+   "too_thin": 0.0023,
+   "too_thick": 0.0,
+   "area_m2": 9.46,
+   "robot_s": 37.6,
+   "waste_ml": 780.0,
+   "terminated": "out_of_turns",
+   "turns": 100
+  }
+ },
+ {
+  "agent": "random",
+  "scene": "cross",
+  "seed": 0,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 0.8206,
+   "s_cost": 0.6771,
+   "painted": 0.0027,
+   "on_target": 0.0,
+   "too_thin": 0.0027,
+   "too_thick": 0.0,
+   "area_m2": 11.95,
+   "robot_s": 40.0,
+   "waste_ml": 1023.6,
+   "terminated": "out_of_turns",
+   "turns": 100
+  }
+ },
+ {
+  "agent": "random",
+  "scene": "cross",
+  "seed": 1,
+  "score": {
+   "total": 0.0072,
+   "quality": 0.0082,
+   "s_time": 0.8272,
+   "s_cost": 0.7393,
+   "painted": 0.066,
+   "on_target": 0.0032,
+   "too_thin": 0.0534,
+   "too_thick": 0.0094,
+   "area_m2": 11.95,
+   "robot_s": 38.3,
+   "waste_ml": 693.0,
+   "terminated": "out_of_turns",
+   "turns": 100
+  }
+ },
+ {
+  "agent": "random",
+  "scene": "cross",
+  "seed": 2,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 0.8298,
+   "s_cost": 0.7247,
+   "painted": 0.0026,
+   "on_target": 0.0,
+   "too_thin": 0.0026,
+   "too_thick": 0.0,
+   "area_m2": 11.95,
+   "robot_s": 37.6,
+   "waste_ml": 779.4,
+   "terminated": "out_of_turns",
+   "turns": 100
+  }
+ }
+]

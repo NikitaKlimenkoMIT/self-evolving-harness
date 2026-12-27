@@ -1,0 +1,242 @@
+[
+ {
+  "agent": "null",
+  "scene": "beam",
+  "seed": 0,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 1.0,
+   "s_cost": 1.0,
+   "painted": 0.0,
+   "on_target": 0.0,
+   "too_thin": 0.0,
+   "too_thick": 0.0,
+   "area_m2": 5.42,
+   "robot_s": 0.0,
+   "waste_ml": 0.0,
+   "terminated": "submitted",
+   "turns": 1
+  }
+ },
+ {
+  "agent": "null",
+  "scene": "beam",
+  "seed": 1,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 1.0,
+   "s_cost": 1.0,
+   "painted": 0.0,
+   "on_target": 0.0,
+   "too_thin": 0.0,
+   "too_thick": 0.0,
+   "area_m2": 5.42,
+   "robot_s": 0.0,
+   "waste_ml": 0.0,
+   "terminated": "submitted",
+   "turns": 1
+  }
+ },
+ {
+  "agent": "null",
+  "scene": "beam",
+  "seed": 2,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 1.0,
+   "s_cost": 1.0,
+   "painted": 0.0,
+   "on_target": 0.0,
+   "too_thin": 0.0,
+   "too_thick": 0.0,
+   "area_m2": 5.42,
+   "robot_s": 0.0,
+   "waste_ml": 0.0,
+   "terminated": "submitted",
+   "turns": 1
+  }
+ },
+ {
+  "agent": "null",
+  "scene": "column",
+  "seed": 0,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 1.0,
+   "s_cost": 1.0,
+   "painted": 0.0,
+   "on_target": 0.0,
+   "too_thin": 0.0,
+   "too_thick": 0.0,
+   "area_m2": 4.53,
+   "robot_s": 0.0,
+   "waste_ml": 0.0,
+   "terminated": "submitted",
+   "turns": 1
+  }
+ },
+ {
+  "agent": "null",
+  "scene": "column",
+  "seed": 1,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 1.0,
+   "s_cost": 1.0,
+   "painted": 0.0,
+   "on_target": 0.0,
+   "too_thin": 0.0,
+   "too_thick": 0.0,
+   "area_m2": 4.53,
+   "robot_s": 0.0,
+   "waste_ml": 0.0,
+   "terminated": "submitted",
+   "turns": 1
+  }
+ },
+ {
+  "agent": "null",
+  "scene": "column",
+  "seed": 2,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 1.0,
+   "s_cost": 1.0,
+   "painted": 0.0,
+   "on_target": 0.0,
+   "too_thin": 0.0,
+   "too_thick": 0.0,
+   "area_m2": 4.53,
+   "robot_s": 0.0,
+   "waste_ml": 0.0,
+   "terminated": "submitted",
+   "turns": 1
+  }
+ },
+ {
+  "agent": "null",
+  "scene": "joint",
+  "seed": 0,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 1.0,
+   "s_cost": 1.0,
+   "painted": 0.0,
+   "on_target": 0.0,
+   "too_thin": 0.0,
+   "too_thick": 0.0,
+   "area_m2": 9.46,
+   "robot_s": 0.0,
+   "waste_ml": 0.0,
+   "terminated": "submitted",
+   "turns": 1
+  }
+ },
+ {
+  "agent": "null",
+  "scene": "joint",
+  "seed": 1,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 1.0,
+   "s_cost": 1.0,
+   "painted": 0.0,
+   "on_target": 0.0,
+   "too_thin": 0.0,
+   "too_thick": 0.0,
+   "area_m2": 9.46,
+   "robot_s": 0.0,
+   "waste_ml": 0.0,
+   "terminated": "submitted",
+   "turns": 1
+  }
+ },
+ {
+  "agent": "null",
+  "scene": "joint",
+  "seed": 2,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 1.0,
+   "s_cost": 1.0,
+   "painted": 0.0,
+   "on_target": 0.0,
+   "too_thin": 0.0,
+   "too_thick": 0.0,
+   "area_m2": 9.46,
+   "robot_s": 0.0,
+   "waste_ml": 0.0,
+   "terminated": "submitted",
+   "turns": 1
+  }
+ },
+ {
+  "agent": "null",
+  "scene": "cross",
+  "seed": 0,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 1.0,
+   "s_cost": 1.0,
+   "painted": 0.0,
+   "on_target": 0.0,
+   "too_thin": 0.0,
+   "too_thick": 0.0,
+   "area_m2": 11.95,
+   "robot_s": 0.0,
+   "waste_ml": 0.0,
+   "terminated": "submitted",
+   "turns": 1
+  }
+ },
+ {
+  "agent": "null",
+  "scene": "cross",
+  "seed": 1,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 1.0,
+   "s_cost": 1.0,
+   "painted": 0.0,
+   "on_target": 0.0,
+   "too_thin": 0.0,
+   "too_thick": 0.0,
+   "area_m2": 11.95,
+   "robot_s": 0.0,
+   "waste_ml": 0.0,
+   "terminated": "submitted",
+   "turns": 1
+  }
+ },
+ {
+  "agent": "null",
+  "scene": "cross",
+  "seed": 2,
+  "score": {
+   "total": 0.0,
+   "quality": 0.0,
+   "s_time": 1.0,
+   "s_cost": 1.0,
+   "painted": 0.0,
+   "on_target": 0.0,
+   "too_thin": 0.0,
+   "too_thick": 0.0,
+   "area_m2": 11.95,
+   "robot_s": 0.0,
+   "waste_ml": 0.0,
+   "terminated": "submitted",
+   "turns": 1
+  }
+ }
+]
