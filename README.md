@@ -18,26 +18,24 @@ learning, but not clearly on new ones.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Harness] --> B[Agent paints<br/>every part]
-    B --> C[Scores and<br/>transcripts]
-    C --> D[Coding agent finds<br/>what went wrong]
-    D --> E[Improved harness]
-    E --> A
-```
+![The actor agent runs in the simulator; the evaluator agent reads the trace and updates the prompt and skills](docs/assets/diagram.png)
 
-1. The agent tries to paint nine steel parts.
-2. A coding agent reads the transcripts from five of them, the training parts.
-3. What it learns goes into the next version of the harness.
-4. The other four parts are held out, to test whether the changes work on unfamiliar shapes.
+1. The **actor agent** paints nine steel parts in the simulator, guided by its prompt and skills. It
+   sees only the gun camera.
+2. Every action is saved in a trace.
+3. The **evaluator agent** studies the traces from five of the parts, the training parts. It has full
+   access to the simulator, so it can see what the actor could not.
+4. It updates the prompt and skills, and the next round begins.
+
+The other four parts are held out, to test whether the changes work on unfamiliar shapes.
 
 | Training parts | Held-out parts |
 |---|---|
 | ![Training parts](docs/assets/parts_train.png) | ![Held-out parts](docs/assets/parts_test.png) |
 
-The revision step is not automated in this repo. It was done in a separate coding-agent session,
-with a person in the loop.
+In the final version, the skills are tools the actor can call, such as "paint a stripe until the
+surface ends". The evaluator is a coding agent. Its step is not automated in this repo: it ran in a
+separate session, with a person in the loop.
 
 ## How the harness changed
 
